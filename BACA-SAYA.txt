@@ -1,0 +1,38 @@
+BELAJAR BERSAMA SMART EDU INDONESIA - Paket Pemasangan
+======================================================
+FILE YANG DIUNGGAH KE VERCEL (satu folder yang sama; folder audio ikut diunggah):
+  1. index.html            <- aplikasinya (WAJIB)
+  2. vercel.json           <- header keamanan (WAJIB agar perlindungan aktif)
+  3. manifest.webmanifest  <- agar bisa dipasang di layar utama
+  4. sw.js                 <- agar bisa dipakai tanpa internet
+  5. icon-192.png, icon-512.png
+  6. audio/manifest.json   <- daftar audio Arab (kosong sampai audio dibuat)
+  (_headers hanya dipakai jika Anda menayangkan di Netlify atau Cloudflare Pages, bukan Vercel.)
+  (File BACA-SAYA.txt ini hanya panduan, boleh tidak diunggah.)
+
+LANGKAH (lewat GitHub + Vercel):
+  1. Ekstrak zip ini.
+  2. Buat akun di github.com dan vercel.com (di Vercel pilih "Continue with GitHub").
+  3. Di GitHub: New repository (misalnya "smart-edu-indonesia") > "uploading an existing file"
+     > seret semua file dan folder audio > Commit changes. Pastikan index.html dan vercel.json terlihat di halaman utama.
+  4. Di Vercel: Add New > Project > Import Git Repository > pilih repositori tadi.
+  5. Framework Preset: "Other". Kosongkan Build Command dan Output Directory. Klik Deploy.
+  6. Buka alamat .vercel.app saat online sampai termuat penuh, sekali.
+  7. Pasang di layar utama: Android (Chrome) menu titik tiga > "Instal aplikasi";
+     iPhone/iPad (Safari) tombol Bagikan > "Tambah ke Layar Utama".
+
+KEAMANAN YANG AKTIF (lewat vercel.json)
+  - Kebijakan konten (CSP) ketat: hanya skrip milik aplikasi yang boleh jalan; skrip sisipan diblokir.
+  - Tidak boleh ditampilkan di dalam situs lain (anti-clickjacking), tidak mengirim alamat asal (Referrer), kamera, mikrofon, dan lokasi dinonaktifkan.
+  - Tanpa akun, iklan, dan pelacak. Data belajar hanya di perangkat anak.
+  PENTING: CSP mencocokkan skrip lewat sidik jari (hash). Jika Anda MENGUBAH skrip di dalam index.html,
+  aplikasi bisa menjadi kosong sampai vercel.json diperbarui. Minta pembuatan ulang vercel.json setiap kali index.html berubah,
+  atau sementara hapus baris "Content-Security-Policy" di vercel.json untuk menguji.
+
+MEMPERBARUI NANTI
+  - Ganti file yang berubah di GitHub (biasanya index.html, sw.js, dan vercel.json) lalu Commit changes. Vercel menayangkan ulang otomatis.
+  - Ubah nama cache di sw.js (misalnya "smart-edu-v14" menjadi "smart-edu-v15") agar pembaruan sampai ke HP yang sudah memasang aplikasi.
+
+CATATAN
+  - Suara memakai suara bawaan perangkat. Tanpa internet, suara Arab hanya berbunyi jika paket suara Arab sudah terpasang di perangkat.
+  - Audio qari (tombol Qari) diputar dari cdn.islamic.network dan butuh internet, kecuali Anda mengunduhnya dengan unduh_qari.py.
